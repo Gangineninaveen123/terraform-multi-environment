@@ -54,7 +54,7 @@ variable "instances" {
 variable "instance_type" {
     type = map(string)
     default = {
-        Dev-Environment = "t3.micro"
-        Prod-Environment = "t3.small"
+        Dev_Environment = "t3.micro"
+        Prod_Environment = "t3.small"
     }
 }

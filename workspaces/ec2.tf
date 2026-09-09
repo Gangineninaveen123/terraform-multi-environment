@@ -5,7 +5,7 @@ resource "aws_instance" "roboshop" {
   # by usung count based loops, we can give how many number of instances can be created
   count = length(var.instances) # in variables, we have declared the instances
   #instance_type-> here, in lookup function, var.instance_type is map and terraform.workspace is key [in git bash, for terraform.workspace ,if you are in the dev-environment, here in terraform.workspace , the key as dev-environment, if in gitbash as prod, , so here key as prod.]
-  instance_type = lookup(var.instance_type,terraform.workspace)
+  instance_type = lookup(var.instance_type,terraform.workspace) #t3.micro/t3.small[when we select terraform.workspace in cmd if its in prod_Environment, it takes the value of instance type of it, and for Dev_Environment is also same.]
   # here, in sequrity group, it ll take downside inbound and outbound , id's and creates them.
   vpc_security_group_ids = [ aws_security_group.allow-all.id]
 
